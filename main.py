@@ -11,6 +11,10 @@ LINE = "hotfix: Friday deploy broke login; fixed"
 
 
 def main():
+    # Gate: the competition requires a single line of 1-100 chars with no
+    # leading/trailing whitespace; fail loudly instead of writing bad output.
+    if not (1 <= len(LINE) <= 100) or LINE.strip() != LINE:
+        raise SystemExit(f"invalid commit line: {LINE!r} (must be 1-100 chars, no surrounding whitespace)")
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
